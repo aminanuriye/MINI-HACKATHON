@@ -1,0 +1,1020 @@
+/* ===================================================
+   GLOBAL STYLES
+   =================================================== */
+:root {
+  /* Palette variables (values copied from file to avoid visual changes) */
+  /* slightly more saturated greens for a richer plantation feel */
+  --brand-green: #2f9a3f; /* was #2b8a3e */
+  --brand-green-dark: #238033; /* was #256e33 */
+  --brand-green-darker: #1f6b2a; /* was #246d2f */
+  --accent-light: #c9ffd5;
+  --muted-gray: #374151;
+  --page-bg: #ffffff;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: #222;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+/* ===================================================
+   NAVBAR (GLOBAL)
+   =================================================== */
+.navbar {
+  background-color: black;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.navbar .nav-links a {
+  color: #fff;
+  margin-left: 1.5rem;
+  font-weight: 500;
+}
+
+.navbar .nav-links a.active,
+.navbar .nav-links a:hover {
+  color: #c9ffd5;
+}
+
+/* ===================================================
+   FOOTER (GLOBAL)
+   =================================================== */
+footer {
+  background-color: black;
+  color: white;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
+
+footer .socials {
+  margin-bottom: 0.8rem;
+}
+
+footer .socials a {
+  color: white;
+  margin: 0 8px;
+  font-size: 1.3rem;
+  display: inline-block;
+}
+
+footer .socials a:hover {
+  color: #c5e1c7;
+  transform: scale(1.1);
+}
+
+/* ===================================================
+   HERO / PAGE TITLE SECTIONS
+   =================================================== */
+.hero,
+.buyer-welcome,
+.farmer-welcome {
+  position: relative;
+  text-align: center;
+  padding: 6rem 1rem;
+  /* subtle gradient fallback for page title sections */
+  background: linear-gradient(180deg, #e9f7ef 0%, #ffffff 60%);
+}
+
+/* Only the homepage hero uses the photo background and larger layout */
+.hero {
+  /* people working the fields — use online Unsplash placeholder to ensure visibility */
+  background-image: url('images/greenery.jpeg');
+  background-size: cover;
+  background-position: center;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+
+
+.hero::after {
+  /* green-to-soil overlay to emphasize foliage and rich soil at the bottom */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(8,77,36,0.45) 0%, rgba(8,77,36,0.25) 60%, rgba(74,42,12,0.18) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-content {
+  z-index: 2;
+  max-width: 1100px;
+  padding: 2rem;
+  animation: fadeInUp 0.9s ease both;
+}
+
+.hero-content h1,
+.contact-hero h1,
+.buyer-welcome h1,
+.farmer-welcome h1 {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  color: #ffffff;
+  margin-bottom: 1rem;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+}
+
+/* Non-hero page titles use brand color */
+.page-title h1 {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  color: var(--brand-green);
+  margin-bottom: 0.6rem;
+}
+
+/* Center page title sections (products, thank you, etc.) */
+.page-title {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+.page-title p {
+  color: var(--muted-gray);
+  text-align: center;
+}
+
+.hero-content p,
+.contact-hero p,
+.buyer-welcome p,
+.farmer-welcome p {
+  font-size: 1.12rem;
+  margin-bottom: 1.5rem;
+  color: rgba(255,255,255,0.95);
+}
+
+/* Override contact-specific text to be darker against soft green background */
+.contact-hero h1 {
+  color: var(--brand-green-darker);
+}
+.contact-hero p {
+  color: var(--muted-gray);
+}
+
+/* Non-hero page title paragraphs should be muted/dark */
+.page-title p {
+  color: var(--muted-gray);
+}
+
+.hero-buttons .btn-primary {
+  padding: 1rem 2rem;
+  border-radius: 40px;
+  background: black;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 12px 40px rgba(43,138,62,0.22);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.hero-buttons .btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 50px rgba(43,138,62,0.26);
+  background: var(--brand-green-dark);
+}
+
+.hero-buttons .btn-secondary {
+  padding: 1rem 1.4rem;
+  border-radius: 40px;
+  background: transparent;
+  color: rgba(255,255,255,0.95);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero buttons */
+.hero-buttons a,
+.btn-primary,
+.btn-secondary {
+  padding: 0.8rem 1.5rem;
+  margin: 0.5rem;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: var(--brand-green);
+  color: white;
+}
+
+/* Ensure Add to Cart links inside product cards look like buttons and are consistent */
+.product-card a.btn-primary,
+.product-card a.btn-secondary {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+
+/* Unified Add to Cart appearance (primary) inside product cards */
+.product-card a.btn-primary {
+  background: #2b8a3e;
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 3px 8px rgba(43,138,62,0.12);
+}
+
+.product-card a.btn-primary:hover {
+  background: #256e33;
+  transform: translateY(-2px);
+}
+
+/* Secondary style if used inside product cards */
+.product-card a.btn-secondary {
+  background: #ffffff;
+  color: #2b8a3e;
+  border: 1px solid #2b8a3e;
+}
+
+.product-card a.btn-secondary:hover {
+  background: #f1fff3;
+}
+
+.btn-secondary {
+  background: white;
+  color: #2b8a3e;
+  border: 1px solid #2b8a3e;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  opacity: 0.9;
+}
+
+/* ===================================================
+   ABOUT / HOW IT WORKS / STEPS
+   =================================================== */
+.about {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.step {
+  text-align: center;
+  width: 200px;
+}
+
+.step i {
+  font-size: 2rem;
+  color: #2b8a3e;
+  margin-bottom: 0.5rem;
+}
+
+.step h3 {
+  margin-bottom: 0.5rem;
+}
+/* ===================================================
+   PRODUCT GRID (EQUAL HEIGHT CARDS)
+   =================================================== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  align-items: stretch; /* ensures all cards stretch to same height */
+  text-align: center;
+  margin: 12px;
+
+}
+
+/* center category headings */
+.category h2{
+text-align: center;
+color:#2b8a3e;
+margin:1rem 0.5rem;
+font-size:1.4rem ;
+}
+
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* button stays at bottom */
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid #e0e0e0;
+  margin: 12px;
+ 
+}
+.product-card img {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+}
+
+.product-card h3 {
+  color: #2b8a3e;
+  margin-bottom: 0.3rem;
+}
+
+.product-card p {
+  color: #374151;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-card button {
+  padding: 0.5rem 1rem;
+  border: none;
+  background: #2b8a3e;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%; /* full width button */
+}
+
+.product-card button:hover {
+  opacity: 0.9;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* ===================================================
+   REGISTER / ROLES
+   =================================================== */
+/* ===================================================
+  REGISTER / ROLES
+  =================================================== */
+.register-choice {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.role-cards {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.role-card {
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  width: 250px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  text-align: center;
+}
+
+.role-card h2 {
+  margin: 1rem 0 0.5rem;
+  color: #2b8a3e;
+}
+
+.role-card p {
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+/* ===================================================
+   CONTACT SECTION / FORM
+/* ===================================================
+   CONTACT INFO CARDS
+   =================================================== */
+   .contact-h1{
+    background-color: #238033;
+   }
+.contact-info {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding: 2rem 1rem;
+}
+
+.contact-info .info-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  min-width: 200px;
+  text-align: center;
+}
+
+.contact-info h3 {
+  color: #2b8a3e;
+  margin-bottom: 0.5rem;
+}
+
+.contact-info p {
+  color: #374151;
+  font-size: 1rem;
+}
+/* Contact page */
+.contact-hero {
+  padding: 2rem 1rem; /* smaller, tighter */
+  min-height: auto;
+  display: block;
+  align-items: initial;
+  justify-content: initial;
+  /* give contact section a soft green background and center text */
+  background: linear-gradient(180deg, #eef9f0 0%, #e6f6ea 100%);
+  text-align: center;
+}
+
+/* ===================================================
+   CONTACT FORM SECTION
+   =================================================== */
+.form-section {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1rem;
+  background: #f6f7f9;
+  text-align: center;
+}
+
+
+form.contact-form {
+  background: #e9f7ef;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  text-align: left;
+  margin: 0 auto;
+}
+
+form.contact-form h2 {
+  text-align: center;
+  color: #2b8a3e;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
+
+form.contact-form .form-group {
+  margin-bottom: 1.5rem;
+}
+
+form.contact-form label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: #374151;
+}
+
+form.contact-form input,
+form.contact-form select,
+form.contact-form textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+form.contact-form input:focus,
+form.contact-form select:focus,
+form.contact-form textarea:focus {
+  border-color: #2b8a3e;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(43, 138, 62, 0.2);
+}
+
+form.contact-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Submit button */
+form.contact-form button {
+  background: #2b8a3e;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: block;
+  margin: 1rem auto 0 auto; /* centers button */
+}
+
+form.contact-form button:hover {
+  background: #246d2f;
+}
+
+
+/* ===================================================
+     CONTACT 
+   ================================================== */
+
+/* ===================================================
+   REVIEWS / WHAT OUR CUSTOMERS SAY
+   =================================================== */
+.reviews {
+  background: #e9f7ef;
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.reviews h2 {
+  font-size: 2rem;
+  color: #2b8a3e;
+  margin-bottom: 2rem;
+}
+
+.review-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.review {
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  max-width: 300px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.review:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.review p {
+  font-size: 1rem;
+  color: #374151;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.review span {
+  font-weight: 600;
+  color: #2b8a3e;
+}
+
+/* ===================================================
+   CTA / JOIN THE NETWORK
+   =================================================== */
+.cta {
+  background: #2b8a3e;
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;
+  border-radius: 12px;
+  margin: 3rem auto;
+  max-width: full;
+}
+
+.cta h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.cta p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.cta a.btn-primary {
+  background: white;
+  color: #2b8a3e;
+  font-size: 1.1rem;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.cta a.btn-primary:hover {
+  background: #c9ffd5;
+  transform: translateY(-3px);
+}
+
+/* ===================================================
+   RESPONSIVE
+   =================================================== */
+@media (max-width: 768px) {
+  .steps,
+  .product-preview,
+  .review-grid,
+  .contact-info,
+  .role-cards,
+  .feature-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .step,
+  .product-card,
+  .role-card,
+  .feature,
+  .upload-form,
+  .contact-info .info-card {
+    width: 90%;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .cta {
+    padding: 3rem 1rem;
+  }
+
+  .cta h2 {
+    font-size: 1.7rem;
+  }
+
+  .cta p {
+    font-size: 1rem;
+  }
+}
+
+/* thank you page */
+.thankyou {
+  text-align: center;
+  padding: 6rem 1rem;
+  background: #e9f7ef;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.thankyou h1 {
+  color: #2b8a3e;
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+
+.thankyou p {
+  color: #374151;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.btn-home {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  background: #2b8a3e;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.btn-home:hover {
+  background: #256e33;
+}
+
+
+
+/* ===============================
+   Buyer Registration Form
+   Theme: Green & White
+================================= */
+.buyer-registration {
+  background: #e9f7ef;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.buyer-registration h1 {
+  color: #2b8a3e;
+  font-size: 2.3rem;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+
+.buyer-form {
+  background-color: #ffffff; /* White background */
+  padding: 2rem;
+  max-width: 500px;
+  margin: 0 auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.8);
+  text-align: center;
+}
+
+.buyer-form .form-group {
+  margin-bottom: 1.5rem;
+}
+
+
+.buyer-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: #2c662d; /* Dark green label */
+}
+
+
+.buyer-form input,
+.buyer-form select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.buyer-form input:focus,
+.buyer-form select:focus {
+  border-color: #4CAF50; /* Green focus border */
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+  outline: none;
+}
+
+.buyer-form button.btn-primary {
+  width: 100%;
+  background-color: #4CAF50; /* Green */
+  color: #fff;
+  font-size: 1.1rem;
+  padding: 0.8rem;
+  border-radius: 6px;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.buyer-form button.btn-primary:hover {
+  background-color: #3e8e41; /* Darker green on hover */
+  transform: translateY(-2px);
+}
+
+/* Optional: Responsive adjustments */
+@media (max-width: 600px) {
+  .buyer-form {
+    padding: 1.5rem;
+  }
+}
+/* End of Buyer Registration Form CSS *//* ===================================================
+   FARMER REGISTRATION PAGE
+   =================================================== */
+
+.farmer-registration {
+  background: #e9f7ef;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.farmer-registration h1 {
+  color: #2b8a3e;
+  font-size: 2.3rem;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+/* Form Container */
+.farmer-registration form {
+  background: #ffffff;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  text-align: left;
+}
+
+/* Input Fields */
+.farmer-registration .form-group {
+  margin-bottom: 1.2rem;
+}
+
+.farmer-registration label {
+  display: block;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.4rem;
+}
+
+.farmer-registration input,
+.farmer-registration textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.farmer-registration input:focus,
+.farmer-registration textarea:focus {
+  border-color: #2b8a3e;
+  box-shadow: 0 0 0 3px rgba(43,138,62,0.2);
+  outline: none;
+}
+
+/* Submit Button */
+.farmer-registration button {
+  width: 100%;
+  background: #2b8a3e;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 0.8rem 1.5rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.farmer-registration button:hover {
+  background: #267c36;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .farmer-registration form {
+    padding: 1.5rem;
+    width: 90%;
+  }
+
+  .farmer-registration h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* ===================================================
++   FARMER DASHBOARD SPECIFIC STYLES
++   =================================================== */
+.farmer-welcome .welcome-box {
+  max-width: 900px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, #f1fbf3, #ffffff);
+  border: 1px solid #e6f4ea;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(43,138,62,0.06);
+  text-align: left;
+}
+
+.product-upload {
+  padding: 2rem 1rem;
+  background: #f8faf8;
+}
+
+.product-upload h2 {
+  text-align: center;
+  color: #2b8a3e;
+  margin-bottom: 1rem;
+}
+
+.upload-form {
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 2rem;
+  align-items: center;
+  background: white;
+  padding: 1.25rem;
+  border-radius: 10px;
+  border: 1px solid #e8f3ea;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.03);
+}
+
+.upload-form .form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.upload-form .form-group.full {
+  grid-column: 1 / -1;
+}
+
+.upload-form label {
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.4rem;
+}
+
+.upload-form input[type="text"],
+.upload-form input[type="number"],
+.upload-form select,
+.upload-form input[type="file"] {
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #d1e7d5;
+}
+
+.upload-form .btn-primary {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 220px;
+}
+
+.product-preview {
+  padding: 2rem 1rem 3rem 1rem;
+}
+
+.product-preview h2 {
+  text-align: center;
+  color: #2b8a3e;
+  margin-bottom: 1rem;
+}
+
+.product-grid {
+  max-width: 1100px;
+  margin: 0.5rem auto 0 auto;
+}
+
+.product-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.product-buttons .btn-edit,
+.product-buttons .btn-delete {
+  flex: 1;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.product-buttons .btn-edit {
+  background: #fff;
+  color: #2b8a3e;
+  border: 1px solid #2b8a3e;
+}
+
+.product-buttons .btn-delete {
+  background: #ef4444;
+  color: #fff;
+  border: 1px solid rgba(239,68,68,0.9);
+}
+
+.product-buttons .btn-edit:hover { background: #f1fff3; }
+.product-buttons .btn-delete:hover { opacity: 0.95; }
+
+@media (max-width: 768px) {
+  .upload-form {
+    grid-template-columns: 1fr;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}

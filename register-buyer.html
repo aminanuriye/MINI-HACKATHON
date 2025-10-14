@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buyer Registration | Garissa Farmers Network</title>
+  <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" href="favicon.ico">
+  </head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">GFN</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="register.html" class="active">Register</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- BUYER REGISTRATION FORM -->
+  <main>
+    <section class="buyer-registration">
+      <h1>Register as Buyer</h1>
+
+      <form class="buyer-form" action="products.html">
+        <div class="form-group">
+          <label for="bname">Full Name</label>
+          <input type="text" id="bname" name="bname" placeholder="Your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="bemail">Email</label>
+          <input type="email" id="bemail" name="bemail" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="bphone">Phone Number</label>
+          <input type="tel" id="bphone" name="bphone" placeholder="+254..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="blocation">Location</label>
+          <input type="text" id="blocation" name="blocation" placeholder="Your location" required>
+        </div>
+
+        <div class="form-group">
+          <label for="bpayment">Payment Method</label>
+          <select id="bpayment" name="bpayment" required>
+            <option value="">--Select Payment Method--</option>
+            <option value="mpesa">M-Pesa</option>
+            <option value="bank">Bank Transfer</option>
+            <option value="cash">Cash on Delivery</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary">Register</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+ <footer>
+    <div class="socials">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.linkedin.com/in/amina-nurie" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://wa.me/254740104282" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p>© 2025 Garissa Farmers Network — All rights reserved.</p>
+  </footer>
+
+
+</body>
+</html>
